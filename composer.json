@@ -1,0 +1,6 @@
+{
+    "require": {
+        "razorpay/razorpay": "*",
+        "google/auth": "^1.47"
+    }
+}

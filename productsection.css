@@ -1,0 +1,222 @@
+/* Basic Styles for the Products Section */
+.productssection {
+    background-color: #fff;
+    padding: 40px 20px;
+}
+
+.section-title1 {
+    font-size: 1.5rem;
+    color: #000;
+    text-align: left;
+    text-decoration: none;
+    margin-bottom: 30px;
+}
+
+/* Category Section Styling */
+.cover {
+    
+    margin-bottom: 20px;
+}
+
+.cover h3 {
+    font-size: 1.3rem;
+    color: #000;
+    margin: 0;
+    text-align: left;
+}
+
+.cover h6 a {
+    font-size: 0.9rem;
+    color: #555;
+    text-decoration: none;
+    text-align: right;
+}
+
+.cover h6 a:hover {
+    color: #470b49;
+}
+
+/* Slider Section */
+.category-section {
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.category-section .arrow {
+    position: absolute;
+    top: 40%;
+    transform: translateY(-50%);
+    background-color: white;
+    color: #000;
+    border: none;
+    width:45px;
+    height:45px;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%; /* Circular shape */
+    padding: 10px; /* Size of the circle */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Box shadow for the circle */
+}
+
+.category-section .arrow.left {
+    left: 10px;
+}
+
+.category-section .arrow.right {
+    right: 10px;
+}
+
+.category-section ul {
+    display: flex;
+    gap: 15px;
+    transition: transform 0.5s ease-in-out;
+    padding: 0;
+    margin: 0;
+}
+
+.category-section li {
+    list-style: none;
+    text-align: center;
+    max-width: 150px;
+}
+
+.product-image {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); 
+}
+
+
+
+
+.product-name {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    color: #333;
+}
+
+.price {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #470b49;
+}
+
+.flex-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* Star Rating Styling */
+.star-rating {
+    display: flex;
+    gap: 5px;
+    font-size: 2rem;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.star-rating .star.filled {
+    color: #FFD700;  /* Gold color for filled stars */
+}
+
+/* Hover Effect for Stars */
+.star-rating .star:hover,
+.star-rating .star.hover {
+    color: #FFD700;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+    .section-title1 {
+        font-size: 1.2rem;
+    }
+
+    .cover h3 {
+        font-size: 1.1rem;
+    }
+
+    .product-name {
+        font-size: 0.8rem;
+    }
+
+    .price {
+        font-size: 0.8rem;
+    }
+
+    .category-section ul {
+        gap: 10px;
+    }
+
+    .category-section li {
+        max-width: 120px;
+    }
+}
+
+@media (max-width: 768px) {
+    .category-section {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .category-section ul {
+        flex-direction: row;
+      
+    }
+
+  
+.category-section .arrow.left {
+    left: 1px;
+}
+
+.category-section .arrow.right {
+    right: 1px;
+}
+
+    .product-name {
+        font-size: 0.8rem;
+    }
+
+    .price {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title1 {
+        font-size: 1rem;
+    }
+
+    .cover h3 {
+        font-size: 1rem;
+    }
+
+    .category-section ul {
+        gap: 5px;
+    }
+
+    .category-section li {
+        max-width: 100px;
+    }
+
+    .product-name {
+        font-size: 0.75rem;
+    }
+
+    .price {
+        font-size: 0.75rem;
+    }
+}

@@ -1,0 +1,74 @@
+# ======================================================================
+# === STABLE MASTER CONFIGURATION (NO IMAGE OPTIMIZATION) ===
+# ======================================================================
+
+# Turn on the rewrite engine
+RewriteEngine On
+
+# Explicitly set the session cookie path for consistency across the site
+php_value session.cookie_path "/"
+
+# ----------------------------------------------------------------------
+# Section 1: Server Configuration & File Protection
+# ----------------------------------------------------------------------
+Options -Indexes
+ServerSignature Off
+<Files ".htaccess">
+    Require all denied
+</Files>
+<FilesMatch "(config\.php|error_log|php\.ini|\.user\.ini|readme\.html|license\.txt|xmlrpc\.php)">
+    Require all denied
+</FilesMatch>
+
+# ----------------------------------------------------------------------
+# Section 2: Performance & Security Headers
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css
+    AddOutputFilterByType DEFLATE application/xml application/xhtml+xml application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript application/x-javascript
+</IfModule>
+
+# ----------------------------------------------------------------------
+# Section 3: URL Rewriting & Request Blocking
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+
+    # --- BLOCKING RULES ---
+    # Prevent PHP execution in the uploads folder
+    RewriteRule ^uploads/.*\.php$ - [F,L]
+
+    # --- URL REWRITING LOGIC ---
+
+    # Rule 1: Redirect /index.php to /
+    RewriteCond %{THE_REQUEST} /index\.php
+    RewriteRule ^index\.php$ / [R=301,L]
+    
+    # Rule 2: Redirect /page.php to /page (but not for POST or AJAX requests)
+    RewriteCond %{REQUEST_METHOD} !POST
+    RewriteCond %{HTTP:X-Requested-With} !XMLHttpRequest
+    RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?]
+    RewriteRule ^(.+?)\.php$ /$1 [R=301,L]
+
+    # Rule 3: Main rule to internally rewrite clean URLs to their .php files
+    # This runs only if the request is NOT for an existing file or directory.
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.*)$ $1.php [L]
+
+</IfModule>

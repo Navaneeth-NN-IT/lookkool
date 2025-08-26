@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <style>
+html{
+  margin:0;
+  padding:0;
+  overflow-x: hidden;
+}
+
+
+
+  .header {
+    width: 100%;
+  
+    
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+  
+  .header__inner {
+    background-color: #470B49;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  .header__logo {
+    display: flex; 
+    align-items: center; 
+  }
+  .header__logo img {
+    width: 120px;
+    height: auto;
+    margin-left: 50px;
+   
+  }
+  .hamburger-menu {
+    display: none;
+  }
+  
+  .hamburger-icon {
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+    margin-right:10px
+  }
+  
+  .close-icon {
+    display: none;
+    font-size: 24px;
+    color: #333;
+    cursor: pointer;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    margin-right:10px
+  }
+  .nav {
+    margin-top: -10px;
+  
+    font-size: 14px;
+    text-transform: uppercase;
+  }
+  
+  .nav__link {
+    display: inline-block;
+    vertical-align: top;
+    margin: 10px 20px;
+    position: relative;
+    font-family: "Montserrat", sans-serif;
+    color: #fff;
+    text-decoration: none;
+  
+    transition: color 0.2s linear;
+  }
+  
+  .nav__link:after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 3px;
+  
+    background-color: #fff;
+    opacity: 0;
+  
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1;
+  
+    transition: opacity 0.2s linear;
+  }
+  
+  .nav__link:hover {
+    color: #fff;
+  }
+  
+  .nav__link:hover:after,
+  .nav__link.active:after {
+    opacity: 1;
+  }
+  
+  .nav__link.active {
+    color: #fff;
+  }
+  .navbar33{
+    background-color: white;
+    height:100px;
+  }
+
+  @media (max-width: 768px) {
+    .top-bar__content {
+      font-size: 7px; /* Reduce font size for smaller screens */
+    }
+    .remove {
+      display: none;
+    }
+    .header__logo img {
+        width: 100px;
+        height: auto;
+        margin-left: 0;
+      }
+      .navbar33 {
+        margin-top: -10px;
+      }
+      .hamburger-menu {
+        display: block !important;
+      }
+    
+      .close-icon {
+        display: none;
+      }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 14%;
+        left: 0;
+        width: 80%;
+        background-color: #fff;
+        padding: 20px;
+    
+        z-index: 1000;
+        transition: opacity 0.6s ease;
+      }
+      .open-nav,
+  .close-nav {
+    display: none;
+  }
+
+  .navigation {
+    position: initial;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    justify-content: flex-start;
+  }
+
+  .nav-link {
+    margin-left: 1em;
+    font-size: 1.7rem;
+  }
+    
+      .nav.active {
+        display: block;
+      }
+    
+      .nav__link {
+        display: block;
+        margin-bottom: 10px;
+        color: #333;
+        text-decoration: none;
+      }
+    
+}
+
+   </style>
+</head>
+<body>
+    <header class="header">
+       
+
+        <header class="header navbar33">
+            <div class="container-fluid">
+                <div class="header__inner">
+                    <div class="header__logo">
+                        <img src="images1/logo.jpg">
+                    </div>
+
+
+                    <div class="hamburger-menu">
+                        <div class="hamburger-icon">
+                            <i class="fa-solid fa-bars " style="color: #fff;"></i>
+                        </div>
+                        <div class="close-icon">
+                            <i class="fa-solid fa-xmark  " style="color: #fff;"></i>
+                        </div>
+                    </div>
+
+
+                    <nav class="nav">
+                        <div class="mob">
+                          <a class="nav__link " href="index.php">Home</a>
+                          <a class="nav__link" href="index.php#shop">Shop</a>
+                          <a class="nav__link" href="index.php#about">About</a>
+                          <a class="nav__link" href="index.php#services">Services</a>
+                          <a class="nav__link" href="index.php#contact">Contact</a>
+                        </div>
+                    </nav>
+
+
+                </div>
+            </div>
+        </header>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                        const hamburgerIcon = document.querySelector('.hamburger-icon');
+                        const closeIcon = document.querySelector('.close-icon');
+                        const navMenu = document.querySelector('.nav');
+    
+                        hamburgerIcon.addEventListener('click', function() {
+                            navMenu.classList.toggle('active');
+                            hamburgerIcon.style.display = 'none';
+                            closeIcon.style.display = 'block';
+                        });
+    
+                        closeIcon.addEventListener('click', function() {
+                            navMenu.classList.remove('active');
+                            hamburgerIcon.style.display = 'block';
+                            closeIcon.style.display = 'none';
+                        });
+                    });
+        </script>
+         <script src="https://kit.fontawesome.com/5dadae7ae0.js" crossorigin="anonymous"></script>
+</body>
+</html>

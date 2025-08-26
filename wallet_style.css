@@ -1,0 +1,277 @@
+/*
+ * Professional Wallet Page Stylesheet
+ * Brand Color: #470B49
+ * Font: Inter
+ */
+
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* --- CSS Variables for Easy Theming --- */
+:root {
+    --primary-deep-purple: #470B49;
+    --primary-hover: #3a093c;
+    --gradient-start: #470B49;
+    --text-dark: #1A202C; /* Near black for high contrast */
+    --text-medium: #4A5568; /* For subtitles and labels */
+    --text-light: #718096;  /* For placeholder text */
+    --border-color: #E2E8F0;
+    --background-main: #F7FAFC; /* Light grey for the page background */
+    --background-card: #FFFFFF;
+    --success: #38A169;
+    --error: #E53E3E;
+    --white: #FFFFFF;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Global & Body Styles --- */
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--background-main);
+    color: var(--text-dark);
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- Main Layout & Container --- */
+.wallet-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.wallet-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.wallet-header h1 {
+    font-size: 2.25rem; /* 36px */
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.wallet-header p {
+    font-size: 1.125rem; /* 18px */
+    color: var(--text-medium);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+/* --- Balance Card --- */
+.balance-card {
+    background: linear-gradient(135deg, var(--gradient-start) 0%, var(--primary-deep-purple) 100%);
+    color: var(--white);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: var(--shadow-md);
+}
+
+.balance-card p {
+    margin: 0;
+    font-size: 1rem; /* 16px */
+    font-weight: 500;
+    opacity: 0.8;
+}
+
+.balance-card .balance-amount {
+    font-size: 3rem; /* 48px */
+    font-weight: 700;
+    margin-top: 5px;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+}
+
+/* --- Grid Layout (Mobile First) --- */
+.wallet-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+/* --- Main Actions & Tabs --- */
+.wallet-main-actions {
+    background: var(--background-card);
+    border-radius: 20px;
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.wallet-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.tab-link {
+    flex: 1;
+    padding: 18px 10px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 0.95rem; /* 15px */
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s ease-in-out;
+    color: var(--text-medium);
+    white-space: nowrap;
+}
+
+.tab-link.active {
+    color: var(--primary-deep-purple);
+    border-bottom-color: var(--primary-deep-purple);
+}
+
+.tab-content {
+    display: none;
+    padding: 25px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h3 {
+    margin-top: 0;
+    font-size: 1.25rem; /* 20px */
+    font-weight: 600;
+}
+
+/* --- Sidebar & Cards (Redeem/History) --- */
+.redeem-card, .transaction-history {
+    background: var(--background-card);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: var(--shadow-sm);
+}
+
+.redeem-card {
+    margin-bottom: 30px; /* On mobile, the grid stacks them */
+}
+
+.redeem-card h3, .transaction-history h3 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.25rem; /* 20px */
+    font-weight: 600;
+}
+
+#transactionList {
+    max-height: 450px;
+    overflow-y: auto;
+    padding-right: 5px; /* for scrollbar */
+}
+
+.transaction-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+}
+.transaction-item:hover { background-color: #f8fafc; }
+.transaction-item:last-child { border-bottom: none; }
+.transaction-details strong { display: block; font-weight: 500; font-size: 0.95rem; }
+.transaction-details small { color: var(--text-light); font-size: 0.85rem;}
+.transaction-amount { font-weight: 600; font-size: 1rem; }
+.transaction-amount.credit { color: var(--success); }
+.transaction-amount.debit { color: var(--error); }
+.no-transactions { text-align: center; padding: 40px 10px; color: var(--text-light); }
+
+/* --- Professional Forms & Buttons --- */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 500; color: var(--text-medium); font-size: 0.9rem;}
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-deep-purple);
+    box-shadow: 0 0 0 3px rgba(71, 11, 73, 0.1);
+}
+.input-icon { position: relative; }
+.input-icon span { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-light); font-weight: 500; }
+.input-icon input { padding-left: 40px; }
+
+.btn-wallet, .btn-wallet-outline {
+    width: 100%;
+    padding: 15px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: inline-block;
+    text-align: center;
+}
+.btn-wallet { color: var(--white); background-color: var(--primary-deep-purple); border: 2px solid var(--primary-deep-purple); }
+.btn-wallet:hover { background-color: var(--primary-hover); border-color: var(--primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-wallet-outline { background-color: transparent; color: var(--primary-deep-purple); border: 2px solid var(--primary-deep-purple); }
+.btn-wallet-outline:hover { background-color: var(--primary-deep-purple); color: var(--white); }
+
+/* --- Professional Modal --- */
+.modal {
+    display: none; position: fixed; z-index: 1000; left: 0; top: 0;
+    width: 100%; height: 100%; background-color: rgba(30, 41, 59, 0.6);
+    backdrop-filter: blur(5px);
+    align-items: center; justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+.modal-content {
+    background: var(--background-card); padding: 30px; border-radius: 20px; text-align: center;
+    width: 90%; max-width: 400px; box-shadow: var(--shadow-md);
+    animation: modal-pop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+#modalIcon {
+    width: 70px; height: 70px; margin: 0 auto 20px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; color: var(--white);
+}
+#modalIcon.success { background-color: var(--success); }
+#modalIcon.error { background-color: var(--error); }
+#modalTitle { font-size: 1.5rem; margin-bottom: 10px; font-weight: 600; }
+#modalMessage { color: var(--text-medium); line-height: 1.6; margin-bottom: 25px; }
+#modalClose { width: auto; padding: 12px 40px; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-pop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* --- Tablet & Medium Screens --- */
+@media (min-width: 768px) {
+    .wallet-container {
+        padding: 30px;
+        margin-top: 40px;
+    }
+    .balance-card {
+        padding: 40px;
+    }
+    .balance-card .balance-amount {
+        font-size: 3.5rem; /* 56px */
+    }
+    .wallet-header h1 {
+        font-size: 2.5rem; /* 40px */
+    }
+    .tab-content {
+        padding: 30px 40px;
+    }
+}
+
+/* --- Desktop & Large Screens --- */
+@media (min-width: 1024px) {
+    .wallet-grid {
+        grid-template-columns: 2fr 1fr;
+    }
+    .redeem-card {
+        margin-bottom: 0; /* Remove margin as it's no longer stacked */
+    }
+}

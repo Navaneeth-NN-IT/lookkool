@@ -1,0 +1,284 @@
+/* === Professional Checkout Page CSS (v2) === */
+
+:root {
+    --primary-color: #470B49;
+    --secondary-color: #ffffff;
+    --light-gray: #f8f9fa;
+    --medium-gray: #e9ecef;
+    --dark-gray: #343a40;
+    --text-color: #212529;
+    --border-radius: 10px; /* Slightly softer radius */
+    /* A more subtle shadow using a hint of the primary color */
+    --box-shadow: 0 6px 20px rgba(71, 11, 73, 0.08);
+}
+
+body {
+    background-color: var(--light-gray);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--text-color);
+}
+
+.checkout-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.checkout-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.checkout-header h1 {
+    font-weight: 700;
+    color: var(--primary-color);
+    font-size: 2.5rem;
+    transition: font-size 0.3s ease;
+}
+
+.checkout-header h1 i {
+    margin-right: 10px;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1fr 420px; /* Slightly more space for summary */
+    gap: 40px;
+}
+
+.checkout-section {
+    background: #ffffff;
+    padding: 30px; /* More padding for a spacious feel */
+    border-radius: var(--border-radius);
+    margin-bottom: 25px;
+    box-shadow: var(--box-shadow);
+}
+
+.checkout-section h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--dark-gray);
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--medium-gray);
+    transition: font-size 0.3s ease;
+}
+
+/* === NEW: Underline Form Fields === */
+.form-group {
+    position: relative;
+    margin-bottom: 1.5rem; /* Space out the fields */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    /*color: #6c757d;*/
+    transition: color 0.3s ease;
+}
+
+/* Style for text, tel, and textarea */
+.form-control, .form-select {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid #ccc;
+    padding: 8px 0;
+    background-color: transparent;
+    font-size: 1rem;
+    border-radius: 0; /* Remove rounding */
+    box-shadow: none !important; /* Override any Bootstrap shadows */
+    transition: border-color 0.3s ease;
+}
+
+.form-control:focus, .form-select:focus {
+    border-bottom-color: var(--primary-color);
+    outline: none;
+}
+
+/* Change label color when its corresponding input is focused */
+.form-group:focus-within label {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+/* --- End Underline Form Fields --- */
+
+.address-selection-group {
+    margin-bottom: 20px;
+}
+
+.form-check-input:checked {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.profile-address-display, #new-address-form {
+    border: 1px solid var(--medium-gray);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    margin-top: 10px;
+    background-color: #fdfaff;
+}
+
+#new-address-form {
+    display: none; /* Hidden by default */
+    border-top: 3px solid var(--primary-color);
+    padding-top: 25px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.coupon-form-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-apply-coupon {
+    background-color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    color: white;
+    padding: 0 25px;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-apply-coupon:hover {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+
+/* Order Summary */
+.order-summary {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    position: sticky;
+    top: 20px;
+}
+
+.order-item-image img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--medium-gray);
+}
+
+.product-name {
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.price-breakdown {
+    border-top: 1px solid var(--medium-gray);
+    margin-top: 20px;
+    padding-top: 20px;
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 1rem;
+}
+
+.price-row span:last-child {
+    font-weight: 600;
+}
+
+.discount-row span {
+    color: #198754;
+    font-weight: 600;
+}
+
+.total-row {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 2px dashed var(--medium-gray);
+}
+
+.btn-proceed-payment {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    background: var(--primary-color);
+    color: white;
+    border: 2px solid var(--primary-color);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: all 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 10px rgba(71, 11, 73, 0.2);
+}
+
+.btn-proceed-payment:hover {
+    background: var(--secondary-color);
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    transform: translateY(-3px); /* Add a slight lift effect */
+    box-shadow: 0 6px 15px rgba(71, 11, 73, 0.25);
+}
+
+.btn-proceed-payment:disabled {
+    background-color: #ccc;
+    border-color: #ccc;
+    color: #666;
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+/* === NEW: Mobile-Specific Font Size Reductions === */
+@media (max-width: 767px) {
+    body {
+        font-size: 14px; /* Base font size for mobile */
+    }
+
+    .checkout-grid {
+        grid-template-columns: 1fr; /* Stack on mobile */
+    }
+
+    .checkout-header h1 {
+        font-size: 2rem;
+    }
+
+    .checkout-section {
+        padding: 20px;
+    }
+
+    .checkout-section h3 {
+        font-size: 1.25rem;
+    }
+
+    .form-row {
+        flex-direction: column; /* Stack form fields on mobile */
+        gap: 0;
+    }
+    
+    .product-name {
+        font-size: 0.9rem;
+    }
+
+    .price-row {
+        font-size: 0.95rem;
+    }
+
+    .total-row {
+        font-size: 1.15rem;
+    }
+
+    .btn-proceed-payment {
+        padding: 12px;
+        font-size: 1rem;
+    }
+}

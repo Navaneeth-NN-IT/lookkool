@@ -1,0 +1,24 @@
+1. categories table
+category_id: Unique identifier for the category
+category_name: Name of the category (e.g., Casual Wear, Party Wear)
+
+2. products table
+product_id: Unique identifier for the product
+product_name: Name of the product (e.g., Elegant Red Dress)
+description: Product description
+category_id: Foreign key referencing the category
+base_price: Price of the product
+is_active: Indicates whether the product is active
+
+3. productvariants table
+variant_id: Unique identifier for the color and size combination
+product_id: Foreign key referencing the product
+color: Color of the variant (e.g., Red, Blue)
+size: Size of the variant (e.g., S, M, L)
+stock_count: Quantity available for the variant
+hexcode : hex code to display the color
+
+4. productimages  table
+image_id: Unique identifier for the image
+variant_id: Foreign key referencing the product variant
+image_path: Path to the image file for the variant
